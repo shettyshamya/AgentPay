@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MST AgentPay - Pro AI Dashboard</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/marked@12.0.1/marked.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/@highlightjs/cdn-assets@11.9.0/styles/github-dark-dimmed.min.css">
+  <script src="https://unpkg.com/@highlightjs/cdn-assets@11.9.0/highlight.min.js"></script>
+  <script src="https://unpkg.com/ethers@6.11.1/dist/ethers.umd.min.js"></script>
+
+  <script>
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+            colors: { brand: { 500: '#e11d48', 600: '#be123c' } }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    .fade-in { animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .prose-ai { font-size: 0.875rem; line-height: 1.625; color: #e2e8f0; }
+    .prose-ai h1, .prose-ai h2, .prose-ai h3 { color: #f8fafc; font-weight: 700; margin-top: 1rem; margin-bottom: 0.5rem; }
+    .prose-ai h3 { font-size: 1rem; }
+    .prose-ai p { margin-bottom: 0.75rem; }
+    .prose-ai strong { color: #f1f5f9; font-weight: 600; }
+    .prose-ai ul, .prose-ai ol { margin-left: 1.25rem; margin-bottom: 0.75rem; }
+    .prose-ai ul { list-style-type: disc; }
+    .prose-ai ol { list-style-type: decimal; }
+    .prose-ai li { margin-bottom: 0.25rem; }
+    .prose-ai table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.8rem; border-radius: 0.5rem; overflow: hidden; background: #0f172a; border: 1px solid #334155; }
+    .prose-ai th { background: #1e293b; color: #f8fafc; font-weight: 600; text-align: left; padding: 0.625rem 0.875rem; border-bottom: 1px solid #334155; }
+    .prose-ai td { padding: 0.625rem 0.875rem; border-bottom: 1px solid #1e293b; color: #cbd5e1; }
+    .prose-ai tr:last-child td { border-bottom: none; }
+    .prose-ai pre { background: #090d16 !important; border: 1px solid #334155; border-radius: 0.5rem; padding: 0.875rem; overflow-x: auto; margin: 0.75rem 0; position: relative; }
+    .prose-ai code:not(pre code) { background: #1e293b; color: #f43f5e; padding: 0.15rem 0.35rem; border-radius: 0.25rem; font-family: monospace; font-size: 0.8em; }
+    .prose-ai hr { border-color: #334155; margin: 1rem 0; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-300 antialiased h-screen overflow-hidden selection:bg-red-500 selection:text-white flex">
+
+  <!-- ========================================== -->
+  <!-- 1. PRODUCTION SPLIT-SCREEN LANDING PAGE    -->
+  <!-- ========================================== -->
+  <div id="login-view" class="fixed inset-0 z-50 flex flex-col lg:flex-row bg-slate-950 overflow-y-auto lg:overflow-hidden fade-in">
+    
+    <!-- Left Side: Marketing & Value Props -->
+    <div class="lg:w-1/2 flex flex-col justify-between p-8 lg:p-16 relative overflow-hidden bg-slate-950 border-b lg:border-b-0 lg:border-r border-slate-800/60">
+      
+      <!-- Ambient Background Glows & Grid -->
+      <div class="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] rounded-full bg-red-900/20 blur-[120px] pointer-events-none"></div>
+      <div class="absolute bottom-[-10%] right-[-10%] w-[400px] h-[400px] rounded-full bg-emerald-900/10 blur-[100px] pointer-events-none"></div>
+      <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSA0MCAwIEwgMCAwIDAgNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLW9wYWNpdHk9IjAuMTUiIHN0cm9rZS13aWR0aD0iMSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmlkKSIvPjwvc3ZnPg==')] opacity-30 pointer-events-none"></div>
+
+      <div class="relative z-10">
+        <!-- Logo Header -->
+        <div class="flex items-center space-x-3 mb-12">
+          <div class="bg-red-600 p-2 rounded-xl text-white shadow-lg shadow-red-900/40">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+          </div>
+          <span class="font-bold text-2xl text-white tracking-tight">AgentPay<span class="text-red-500">.</span></span>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="text-4xl lg:text-5xl font-extrabold text-white leading-tight mb-6 tracking-tight">
+          Decentralized AI.<br>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-rose-400">Zero Subscriptions.</span>
+        </h1>
+        <p class="text-slate-400 text-lg mb-10 max-w-md leading-relaxed">
+          Execute professional-grade AI tasks powered by an on-chain Web3 Escrow Vault. Pay fractions of a cent only when you prompt.
+        </p>
+
+        <!-- Feature Stack -->
+        <div class="space-y-6 max-w-md">
+          <div class="flex items-start space-x-4 group">
+            <div class="bg-slate-900/80 border border-slate-700/50 group-hover:border-emerald-500/50 p-2.5 rounded-lg text-emerald-400 mt-1 shadow-sm transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-slate-200">Smart Escrow Vault</h3>
+              <p class="text-[13px] text-slate-400 mt-1">Deposit once via MetaMask. Stream thousands of prompts without per-transaction gas fees.</p>
+            </div>
+          </div>
+          <div class="flex items-start space-x-4 group">
+            <div class="bg-slate-900/80 border border-slate-700/50 group-hover:border-cyan-500/50 p-2.5 rounded-lg text-cyan-400 mt-1 shadow-sm transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-slate-200">Dual-Engine AI Routing</h3>
+              <p class="text-[13px] text-slate-400 mt-1">Automated failover between Gemini 1.5 Flash and Groq's blazing fast LLaMA 3.1 inference.</p>
+            </div>
+          </div>
+          <div class="flex items-start space-x-4 group">
+            <div class="bg-slate-900/80 border border-slate-700/50 group-hover:border-amber-500/50 p-2.5 rounded-lg text-amber-400 mt-1 shadow-sm transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-slate-200">Specialized Agent Store</h3>
+              <p class="text-[13px] text-slate-400 mt-1">Hire Code Auditors, Legal Red-Flaggers, and Data Analysts dynamically from the marketplace.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Trust Badges -->
+      <div class="relative z-10 mt-12 pt-8 border-t border-slate-800/60 hidden lg:block">
+        <p class="text-[10px] text-slate-500 font-mono uppercase tracking-wider">Secured via cryptographic SIWE binding</p>
+        <div class="flex items-center space-x-4 mt-3">
+           <span class="text-xs text-slate-400">Deployed on <strong class="text-slate-200">MST Testnet</strong></span>
+           <span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span>
+           <span class="text-xs text-slate-400 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Systems Operational</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Side: Auth Form -->
+    <div class="lg:w-1/2 flex items-center justify-center p-6 lg:p-12 relative z-10 min-h-screen lg:min-h-0">
+      <div class="w-full max-w-[420px] p-8 sm:p-10 bg-slate-900/80 backdrop-blur-xl border border-slate-800 rounded-2xl shadow-2xl relative">
+        
+        <div class="mb-8">
+          <h2 class="text-2xl font-bold text-white tracking-tight" id="auth-header-title">Welcome Back</h2>
+          <p class="text-sm text-slate-400 mt-1">Enter your credentials to access the workspace.</p>
+        </div>
+
+        <!-- Auth Tabs -->
+        <div class="flex border-b border-slate-800 mb-8">
+          <button id="tab-btn-login" onclick="setAuthMode('login')" class="flex-1 pb-3 text-center text-sm font-semibold border-b-2 border-red-500 text-white transition">Sign In</button>
+          <button id="tab-btn-register" onclick="setAuthMode('register')" class="flex-1 pb-3 text-center text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white transition">Create Account</button>
+        </div>
+
+        <form id="auth-form" class="space-y-5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Email Address</label>
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </div>
+              <input type="email" id="auth-email" required placeholder="you@example.com" class="w-full bg-slate-950/50 border border-slate-700/80 rounded-xl pl-10 pr-4 py-3 text-white focus:outline-none focus:border-red-500 focus:bg-slate-950 transition text-sm shadow-inner placeholder:text-slate-600">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Password</label>
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </div>
+              <input type="password" id="auth-password" required minlength="8" placeholder="••••••••" class="w-full bg-slate-950/50 border border-slate-700/80 rounded-xl pl-10 pr-4 py-3 text-white focus:outline-none focus:border-red-500 focus:bg-slate-950 transition text-sm shadow-inner placeholder:text-slate-600">
+            </div>
+          </div>
+          
+          <p id="auth-error-msg" class="text-xs text-rose-500 hidden font-medium bg-rose-950/40 border border-rose-900/50 p-2.5 rounded-lg flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="flex-shrink-0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span id="auth-error-text">Error message</span>
+          </p>
+
+          <button type="submit" id="auth-submit-btn" class="w-full bg-red-600 hover:bg-red-500 text-white font-semibold py-3 rounded-xl transition mt-2 shadow-lg shadow-red-900/20 text-sm flex items-center justify-center gap-2 group">
+            <span>Sign In to Workspace</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="group-hover:translate-x-1 transition-transform"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </form>
+        
+        <div class="mt-8 text-center border-t border-slate-800/60 pt-6">
+          <p class="text-xs text-slate-500">By continuing, you agree to the <a href="#" class="text-slate-400 hover:text-white transition">Terms of Service</a> & <a href="#" class="text-slate-400 hover:text-white transition">Privacy Policy</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. MAIN APP ARCHITECTURE -->
+  <div id="dashboard-view" class="hidden w-full h-full flex">
+    
+    <!-- LEFT SIDEBAR -->
+    <aside class="w-64 bg-slate-900 border-r border-slate-800 flex-col justify-between hidden md:flex">
+      <div class="flex-1 overflow-y-auto flex flex-col">
+        <div class="p-4 flex items-center space-x-3 border-b border-slate-800 flex-shrink-0">
+          <div class="bg-red-600 p-1.5 rounded-lg text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+          </div>
+          <div>
+            <span class="font-bold text-base text-white tracking-tight block">AgentPay</span>
+            <span class="text-[10px] text-slate-500 font-mono">MST Testnet</span>
+          </div>
+        </div>
+        
+        <div class="p-4 flex-shrink-0">
+          <nav class="space-y-1.5 mb-6">
+            <button onclick="switchTab('chat')" id="nav-chat" class="w-full flex items-center space-x-3 px-3 py-2 bg-slate-800 border border-slate-700 text-white rounded-lg text-sm font-medium transition shadow-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 21 1.9-5.7a8.5 8.5 0 1 1 3.8 3.8z"/></svg>
+              <span>Active Workspace</span>
+            </button>
+            <button onclick="switchTab('store')" id="nav-store" class="w-full flex items-center space-x-3 px-3 py-2 hover:bg-slate-800/50 text-slate-400 hover:text-white rounded-lg text-sm font-medium transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/></svg>
+              <span>Agent Store</span>
+            </button>
+            <button onclick="switchTab('billing')" id="nav-billing" class="w-full flex items-center space-x-3 px-3 py-2 hover:bg-slate-800/50 text-slate-400 hover:text-white rounded-lg text-sm font-medium transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              <span>Usage & Billing</span>
+            </button>
+          </nav>
+
+          <div class="mb-4">
+            <button onclick="createNewThread()" class="w-full flex items-center justify-center space-x-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white py-2 rounded-lg text-xs font-medium transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>New Workspace</span>
+            </button>
+          </div>
+
+          <div class="mb-6">
+            <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider px-2 mb-2">Hired Expert</p>
+            <div class="p-2.5 bg-slate-950 border border-slate-800 rounded-lg">
+              <div class="flex items-center space-x-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span class="text-xs font-semibold text-white truncate" id="active-agent-sidebar">Generic AI Assistant</span>
+              </div>
+              <p class="text-[10px] text-slate-400 font-mono mt-1" id="active-rate-sidebar">0.001 $MSTC / req</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Threads Sidebar List with Search -->
+        <div class="px-4 flex-1 overflow-y-auto flex flex-col">
+          <div class="flex items-center justify-between mb-2 px-1">
+            <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Recent Chats</p>
+          </div>
+          <div class="mb-3">
+            <input type="text" id="thread-search" placeholder="Search prompts..." onkeyup="filterThreads()" class="w-full bg-slate-950 border border-slate-800 rounded-md px-3 py-1.5 text-xs text-white focus:border-red-500 outline-none transition">
+          </div>
+          <div id="thread-list" class="space-y-1 overflow-y-auto flex-1 pb-4">
+            <!-- Threads injected dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-slate-800 flex items-center justify-between flex-shrink-0">
+        <div class="flex items-center space-x-3 overflow-hidden">
+          <div class="w-8 h-8 rounded-full bg-red-600/20 text-red-400 border border-red-500/30 flex items-center justify-center text-xs font-bold" id="user-avatar">B</div>
+          <div class="truncate">
+            <p class="text-xs font-medium text-slate-200 truncate" id="user-name">Builder</p>
+            <p class="text-[10px] text-slate-500 font-mono" id="user-plan-status">No Plan</p>
+          </div>
+        </div>
+        <button onclick="handleLogout()" title="Sign Out" class="text-slate-500 hover:text-red-400 transition p-1.5">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- CENTER PANEL -->
+    <main class="flex-1 flex flex-col relative bg-slate-950 overflow-hidden">
+      
+      <!-- TAB 1: CHAT WORKSPACE -->
+      <div id="tab-chat" class="w-full h-full flex flex-col absolute inset-0 z-10 transition-opacity duration-300">
+        
+        <div id="subscription-selector" class="bg-slate-900 border-b border-slate-800 p-6 z-20">
+          <div class="max-w-3xl mx-auto">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h2 class="text-base font-bold text-white">Select Your Billing Model</h2>
+                <p class="text-xs text-slate-400">Choose how to fund your agent before connecting the Web3 wallet.</p>
+              </div>
+              <span class="text-[10px] font-mono bg-red-950/60 text-red-400 px-2 py-1 rounded border border-red-900/50">Required</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <button onclick="selectPlan('payg')" class="text-left p-4 rounded-xl border border-slate-700 bg-slate-950 hover:border-red-500 transition group focus:outline-none focus:border-red-500">
+                <div class="flex justify-between items-center mb-1.5">
+                  <span class="font-bold text-sm text-white">Pay-As-You-Go</span>
+                  <span class="text-[10px] font-mono bg-red-950 text-red-400 px-2 py-0.5 rounded border border-red-900">Per-Request</span>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed">Pure usage-based micro-deductions from your on-chain escrow balance. Zero monthly commitments.</p>
+              </button>
+              <button onclick="selectPlan('pro')" class="text-left p-4 rounded-xl border border-slate-700 bg-slate-950 hover:border-red-500 transition group focus:outline-none focus:border-red-500">
+                <div class="flex justify-between items-center mb-1.5">
+                  <span class="font-bold text-sm text-white">Pro Autonomous</span>
+                  <span class="text-[10px] font-mono bg-slate-800 text-white px-2 py-0.5 rounded">25.0 $MSTC / mo</span>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed">Unlimited generic agent queries with discounted 50% micro-fees for specialized store experts.</p>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="chat-container" class="flex-1 min-h-0 overflow-y-auto px-4 md:px-8 py-6 pb-40 flex flex-col items-center transition-opacity duration-300">
+          <div class="w-full max-w-3xl space-y-6" id="message-list"></div>
+        </div>
+
+        <div class="absolute bottom-0 w-full bg-gradient-to-t from-slate-950 via-slate-950 to-transparent pt-6 pb-5 px-4 md:px-8 z-20">
+          <div class="max-w-3xl mx-auto relative">
+            
+            <div id="stop-btn-container" class="absolute -top-12 left-1/2 transform -translate-x-1/2 hidden z-30 fade-in">
+              <button onclick="stopGeneration()" class="flex items-center space-x-2 bg-slate-800 border border-slate-700 hover:bg-slate-700 text-slate-300 px-4 py-1.5 rounded-full text-xs font-medium shadow-lg transition">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect width="18" height="18" x="3" y="3" rx="2"/></svg>
+                <span>Stop Generating</span>
+              </button>
+            </div>
+
+            <div id="attachment-preview" class="hidden mb-2 inline-flex items-center space-x-2 bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-lg text-xs text-slate-200 shadow-sm fade-in">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-red-400"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span id="attachment-name" class="font-mono truncate max-w-xs">contract.sol</span>
+              <button onclick="clearAttachment()" class="text-slate-400 hover:text-red-400 transition ml-1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+
+            <div class="relative flex flex-col w-full border border-slate-800 hover:border-slate-700 focus-within:border-red-500/80 bg-slate-900/90 backdrop-blur-md rounded-2xl shadow-2xl transition overflow-hidden">
+              <textarea id="prompt-input" disabled rows="1" class="w-full max-h-36 min-h-[52px] py-3.5 px-4 bg-transparent outline-none resize-none text-sm text-slate-100 placeholder-slate-500 disabled:opacity-50" placeholder="Select a plan to start..."></textarea>
+              
+              <div class="flex items-center justify-between px-3 pb-2.5 pt-1 border-t border-slate-800/60 bg-slate-900/40">
+                <div class="flex items-center space-x-2">
+                  <input type="file" id="file-upload" class="hidden" accept=".pdf,.sol,.json,.txt,.csv,.js,.jsx,.ts">
+                  <button type="button" onclick="document.getElementById('file-upload').click()" title="Attach Contract or Dataset" class="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                  </button>
+
+                  <div class="hidden sm:flex items-center space-x-1 text-[11px] font-mono text-slate-400 bg-slate-800/80 px-2 py-0.5 rounded border border-slate-700/50">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-red-400"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    <span>Escrow Guarded</span>
+                  </div>
+
+                  <!-- Model Selection Toggle -->
+                  <select id="model-select" class="bg-slate-800 text-slate-300 text-[11px] rounded border border-slate-700 px-2 py-1 outline-none focus:border-red-500 cursor-pointer ml-1">
+                    <option value="auto">Auto (Smart)</option>
+                    <option value="gemini">Gemini 1.5</option>
+                    <option value="groq">Groq / LLaMA 3</option>
+                  </select>
+                </div>
+
+                <div class="flex items-center space-x-2">
+                  <button id="btn-send" disabled class="p-2 bg-red-600 hover:bg-red-500 text-white rounded-xl shadow-lg shadow-red-900/30 transition disabled:bg-slate-800 disabled:text-slate-600 disabled:shadow-none flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-between mt-2 px-1">
+              <p class="text-[11px] text-slate-500 font-mono" id="rate-display">Rate: 0.001 $MSTC / req</p>
+              <p class="text-[11px] text-slate-500 font-mono">Micro-Settlement via MST Testnet</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: AGENT STORE MARKETPLACE -->
+      <div id="tab-store" class="w-full h-full absolute inset-0 z-0 opacity-0 pointer-events-none bg-slate-950 overflow-y-auto transition-opacity duration-300 flex flex-col">
+        <div class="p-8 border-b border-slate-800 bg-slate-900/50">
+          <div class="max-w-6xl mx-auto">
+            <h1 class="text-2xl font-bold text-white mb-1">Agent Store & Expert Marketplace</h1>
+            <p class="text-xs text-slate-400 mb-6">Select a task-specific trained agent. Pay only when you execute prompts; smart contracts split proceeds with agent creators.</p>
+            
+            <div class="flex flex-wrap gap-2" id="store-filters">
+              <button onclick="filterAgents('all')" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-red-600 text-white transition">All Roles</button>
+              <button onclick="filterAgents('developer')" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:text-white transition">Developers</button>
+              <button onclick="filterAgents('business')" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:text-white transition">Business & Data</button>
+              <button onclick="filterAgents('legal')" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:text-white transition">Legal & Founders</button>
+              <button onclick="filterAgents('research')" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:text-white transition">Research</button>
+              <button onclick="filterAgents('marketing')" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:text-white transition">Marketing</button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="p-8 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 max-w-6xl mx-auto w-full" id="agents-grid">
+          <div class="agent-card bg-slate-900 border border-slate-800 rounded-xl p-5 hover:border-slate-700 transition flex flex-col justify-between" data-category="developer">
+            <div>
+              <div class="flex items-start justify-between mb-3">
+                <div class="bg-red-950/40 p-2.5 rounded-lg border border-red-900/50 text-red-400">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
+                </div>
+                <span class="text-[10px] uppercase font-bold tracking-wider bg-slate-800 text-slate-400 px-2 py-0.5 rounded">Developers</span>
+              </div>
+              <h3 class="text-base font-bold text-white mb-1">The Code & Contract Auditor</h3>
+              <p class="text-xs text-slate-400 leading-relaxed mb-4">Trained on EVM and MST smart contract vulnerability datasets. Identifies reentrancy, integer bounds, and gas leaks.</p>
+            </div>
+            <div class="pt-4 border-t border-slate-800 flex items-center justify-between">
+              <div>
+                <span class="text-[10px] text-slate-500 block">Execution Rate</span>
+                <span class="text-xs font-mono text-red-400 font-bold">0.005 $MSTC</span>
+              </div>
+              <button onclick="hireAgent('Code & Contract Auditor', 0.005, 'Auditor active. Paste your Solidity contract or React SDK logic to scan for vulnerabilities.')" class="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-white text-xs font-medium rounded-lg transition">Hire Agent</button>
+            </div>
+          </div>
+          <div class="agent-card bg-slate-900 border border-slate-800 rounded-xl p-5 hover:border-slate-700 transition flex flex-col justify-between" data-category="business">
+            <div>
+              <div class="flex items-start justify-between mb-3">
+                <div class="bg-emerald-950/40 p-2.5 rounded-lg border border-emerald-900/50 text-emerald-400">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                </div>
+                <span class="text-[10px] uppercase font-bold tracking-wider bg-slate-800 text-slate-400 px-2 py-0.5 rounded">Business</span>
+              </div>
+              <h3 class="text-base font-bold text-white mb-1">CSV Insight Analyst</h3>
+              <p class="text-xs text-slate-400 leading-relaxed mb-4">Trained on quantitative modeling. Ingests raw CSV or sales metrics, cleans outliers, and formulates statistical growth drivers.</p>
+            </div>
+            <div class="pt-4 border-t border-slate-800 flex items-center justify-between">
+              <div>
+                <span class="text-[10px] text-slate-500 block">Execution Rate</span>
+                <span class="text-xs font-mono text-red-400 font-bold">0.003 $MSTC</span>
+              </div>
+              <button onclick="hireAgent('CSV Insight Analyst', 0.003, 'Data Analyst initialized. Paste your raw dataset or schema parameters to generate insights.')" class="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-white text-xs font-medium rounded-lg transition">Hire Agent</button>
+            </div>
+          </div>
+          <div class="agent-card bg-slate-900 border border-slate-800 rounded-xl p-5 hover:border-slate-700 transition flex flex-col justify-between" data-category="legal">
+            <div>
+              <div class="flex items-start justify-between mb-3">
+                <div class="bg-amber-950/40 p-2.5 rounded-lg border border-amber-900/50 text-amber-400">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                </div>
+                <span class="text-[10px] uppercase font-bold tracking-wider bg-slate-800 text-slate-400 px-2 py-0.5 rounded">Legal</span>
+              </div>
+              <h3 class="text-base font-bold text-white mb-1">Contract Red-Flagger</h3>
+              <p class="text-xs text-slate-400 leading-relaxed mb-4">Fine-tuned on commercial and freelance agreements. Extracts hidden termination clauses, indemnity clauses, and unfavorable IP assignments.</p>
+            </div>
+            <div class="pt-4 border-t border-slate-800 flex items-center justify-between">
+              <div>
+                <span class="text-[10px] text-slate-500 block">Execution Rate</span>
+                <span class="text-xs font-mono text-red-400 font-bold">0.004 $MSTC</span>
+              </div>
+              <button onclick="hireAgent('Contract Red-Flagger', 0.004, 'Legal evaluator ready. Paste agreement clauses or terms to check for liability exposure.')" class="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-white text-xs font-medium rounded-lg transition">Hire Agent</button>
+            </div>
+          </div>
+          <div class="agent-card bg-slate-900 border border-slate-800 rounded-xl p-5 hover:border-slate-700 transition flex flex-col justify-between" data-category="research">
+            <div>
+              <div class="flex items-start justify-between mb-3">
+                <div class="bg-cyan-950/40 p-2.5 rounded-lg border border-cyan-900/50 text-cyan-400">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </div>
+                <span class="text-[10px] uppercase font-bold tracking-wider bg-slate-800 text-slate-400 px-2 py-0.5 rounded">Research</span>
+              </div>
+              <h3 class="text-base font-bold text-white mb-1">Deep-Web Researcher</h3>
+              <p class="text-xs text-slate-400 leading-relaxed mb-4">Performs multi-query synthesis across verified technical documentation and whitepapers. Provides structured comparison briefs.</p>
+            </div>
+            <div class="pt-4 border-t border-slate-800 flex items-center justify-between">
+              <div>
+                <span class="text-[10px] text-slate-500 block">Execution Rate</span>
+                <span class="text-xs font-mono text-red-400 font-bold">0.002 $MSTC</span>
+              </div>
+              <button onclick="hireAgent('Deep-Web Researcher', 0.002, 'Research assistant active. What technical topic or protocol should I synthesize?')" class="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-white text-xs font-medium rounded-lg transition">Hire Agent</button>
+            </div>
+          </div>
+          <div class="agent-card bg-slate-900 border border-slate-800 rounded-xl p-5 hover:border-slate-700 transition flex flex-col justify-between" data-category="marketing">
+            <div>
+              <div class="flex items-start justify-between mb-3">
+                <div class="bg-purple-950/40 p-2.5 rounded-lg border border-purple-900/50 text-purple-400">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                </div>
+                <span class="text-[10px] uppercase font-bold tracking-wider bg-slate-800 text-slate-400 px-2 py-0.5 rounded">Marketing</span>
+              </div>
+              <h3 class="text-base font-bold text-white mb-1">Brand Voice Architect</h3>
+              <p class="text-xs text-slate-400 leading-relaxed mb-4">Analyzes brand tone guidelines to produce viral announcement threads, launch copy, and technical documentation.</p>
+            </div>
+            <div class="pt-4 border-t border-slate-800 flex items-center justify-between">
+              <div>
+                <span class="text-[10px] text-slate-500 block">Execution Rate</span>
+                <span class="text-xs font-mono text-red-400 font-bold">0.002 $MSTC</span>
+              </div>
+              <button onclick="hireAgent('Brand Voice Architect', 0.002, 'Copywriter online. What product launch or content sequence are we designing?')" class="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-white text-xs font-medium rounded-lg transition">Hire Agent</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 3: BILLING & USAGE LEDGER              -->
+      <!-- ========================================== -->
+      <div id="tab-billing" class="w-full h-full absolute inset-0 z-0 opacity-0 pointer-events-none bg-slate-950 overflow-y-auto transition-opacity duration-300 flex flex-col">
+        <div class="p-8 border-b border-slate-800 bg-slate-900/50 flex-shrink-0">
+          <div class="max-w-6xl w-full mx-auto flex justify-between items-center">
+            <div>
+              <h1 class="text-2xl font-bold text-white mb-1">Financial Audit Ledger</h1>
+              <p class="text-xs text-slate-400">Itemized micro-transaction history for all specialized agent executions.</p>
+            </div>
+            <!-- CSV Export Button -->
+            <button onclick="exportBillingCSV()" class="flex items-center space-x-2 bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded-lg text-xs font-medium transition border border-slate-700">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Export CSV</span>
+            </button>
+          </div>
+        </div>
+        
+        <div class="p-8 max-w-6xl mx-auto w-full flex-1 min-h-0">
+          <!-- Scrollable Table Card Container -->
+          <div class="bg-slate-900 border border-slate-800 rounded-xl shadow-lg max-h-[calc(100vh-250px)] overflow-x-auto overflow-y-auto">
+            <table class="w-full text-left text-sm text-slate-300 border-collapse min-w-[650px]">
+              <thead class="bg-slate-950/95 backdrop-blur sticky top-0 z-10 text-xs uppercase text-slate-400 border-b border-slate-800">
+                <tr>
+                  <th class="px-6 py-4 font-semibold">Timestamp</th>
+                  <th class="px-6 py-4 font-semibold">Agent Name</th>
+                  <th class="px-6 py-4 font-semibold">Prompt Snippet</th>
+                  <th class="px-6 py-4 font-semibold text-right">Fee ($MSTC)</th>
+                </tr>
+              </thead>
+              <tbody id="billing-ledger-body" class="divide-y divide-slate-800">
+                <!-- Ledger rows injected dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- RIGHT SIDEBAR: Web3 Control Panel -->
+    <aside class="w-80 bg-slate-900 border-l border-slate-800 p-5 flex flex-col gap-6 hidden lg:flex overflow-y-auto relative z-30">
+      
+      <!-- Wallet Panel -->
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-xs font-bold text-slate-400 uppercase tracking-wider">1. Wallet Connection</h2>
+          <a href="https://faucet.masterstroke.academy" target="_blank" rel="noreferrer" class="text-[10px] text-red-400 hover:underline flex items-center gap-1 font-mono">
+            Faucet Claim ↗
+          </a>
+        </div>
+        
+        <div id="unconnected-state" class="bg-slate-950 border border-slate-800 p-4 rounded-xl">
+          <p class="text-xs text-slate-400 mb-3 leading-relaxed">Connect Wallet to cryptographically authorize $MSTC micro-transactions.</p>
+          <button id="btn-connect" disabled class="w-full flex items-center justify-center space-x-2 bg-slate-800 text-slate-500 px-4 py-2.5 rounded-lg text-xs font-medium transition cursor-not-allowed">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a8 8 0 0 1-5 7.59l-9.74 1.32A2 2 0 0 1 5 21V10H3a2 2 0 0 1-2-2V4a4 4 0 0 1 4-4h14a3 3 0 0 1 3 3v2z"/><path d="M22 14v-4h-3a2 2 0 0 0 0 4z"/></svg>
+            <span id="btn-connect-text">Connect Wallet</span>
+          </button>
+        </div>
+
+        <div id="connected-state" class="bg-slate-950 border border-emerald-900/50 p-4 rounded-xl hidden relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-1 h-full bg-emerald-500"></div>
+          <div class="flex items-center space-x-3">
+            <div class="w-8 h-8 rounded bg-emerald-950 border border-emerald-800/60 flex items-center justify-center text-emerald-400">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="overflow-hidden">
+              <p class="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Verified Account</p>
+              <p class="text-xs font-mono text-slate-200 truncate" id="wallet-address-display">0x000...0000</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Escrow Vault & Escape Hatch -->
+      <div class="opacity-50 pointer-events-none transition-opacity duration-300" id="escrow-section">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-xs font-bold text-slate-400 uppercase tracking-wider">2. Escrow Vault</h2>
+          <span id="active-plan-badge" class="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded border border-slate-700">None</span>
+        </div>
+        
+        <div id="low-balance-warning" class="hidden mb-3 bg-rose-950/40 border border-rose-900/50 p-2.5 rounded-lg flex items-start space-x-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-rose-500 mt-0.5 flex-shrink-0"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          <p class="text-[10px] text-rose-400 leading-tight">Low Balance. Top up soon to prevent agent interruptions.</p>
+        </div>
+
+        <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs text-slate-400">Escrow Balance</span>
+            <span id="live-balance" class="font-mono font-bold text-emerald-400 text-base">0.0000 $MSTC</span>
+          </div>
+
+          <div class="space-y-2">
+            
+            <!-- PRODUCTION DYNAMIC DEPOSIT BOX -->
+            <div class="p-3 bg-slate-900 border border-slate-800 rounded-lg mb-2">
+              <div class="flex items-center justify-between text-[11px] text-slate-400 mb-1.5">
+                <span>Deposit Amount</span>
+                <span id="wallet-balance-label" class="font-mono">Wallet: 0.00 MSTC</span>
+              </div>
+              <div class="relative mb-2">
+                <input type="number" id="deposit-amount-input" min="0.1" step="0.1" placeholder="0.0"
+                  class="w-full bg-slate-950 border border-slate-700 rounded-md py-1.5 pl-2 pr-10 text-xs text-white focus:border-emerald-500 outline-none font-mono">
+                <button onclick="setMaxDeposit()" class="absolute right-1 top-1 text-[9px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-1.5 py-0.5 rounded font-mono transition">MAX</button>
+              </div>
+              <div class="grid grid-cols-3 gap-1">
+                <button onclick="setDepositAmount(1)" class="py-1 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[10px] rounded text-slate-300 font-mono transition">+1.0</button>
+                <button onclick="setDepositAmount(5)" class="py-1 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[10px] rounded text-slate-300 font-mono transition">+5.0</button>
+                <button onclick="setDepositAmount(10)" class="py-1 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[10px] rounded text-slate-300 font-mono transition">+10.0</button>
+              </div>
+            </div>
+
+            <!-- Existing Deposit Button Repurposed for Submission -->
+            <button id="btn-deposit" class="w-full flex items-center justify-center space-x-2 bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-lg text-xs font-medium transition shadow-lg shadow-emerald-900/20">
+              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <span>Deposit</span>
+            </button>
+            
+            <button id="btn-withdraw" class="w-full flex items-center justify-center space-x-1.5 bg-transparent hover:bg-red-950/40 border border-slate-800 hover:border-red-900/60 text-slate-400 hover:text-red-400 px-4 py-2 rounded-lg text-xs font-medium transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Withdraw Unused Balance</span>
+            </button>
+          </div>
+
+          <!-- MSTScan Transaction Verification -->
+          <div id="tx-log" class="mt-4 pt-3 border-t border-slate-800 hidden">
+            <p class="text-[10px] text-slate-500 mb-1">MSTScan Testnet Tx</p>
+            <a id="tx-link" href="#" target="_blank" rel="noreferrer" class="text-[11px] font-mono text-red-400 hover:underline truncate block">0x000...0000 ↗</a>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+  </div>
+
+  <script>
+    // ==========================================
+    // ETHERS.JS SMART CONTRACT CONFIGURATION
+    // ==========================================
+    const ESCROW_CONTRACT_ADDRESS = "0x9B85E0F2f86E0dFdc54393A5Ad69af22551dD400";
+    const ESCROW_ABI = [
+      "function deposit() external payable",
+      "function withdraw(uint256 amount) external",
+      "function getUserBalance(address user) external view returns (uint256)"
+    ];
+
+    // Configure Marked with HighlightJS
+    marked.setOptions({
+      highlight: function(code, lang) {
+        if (lang && hljs.getLanguage(lang)) {
+          return hljs.highlight(code, { language: lang }).value;
+        }
+        return hljs.highlightAuto(code).value;
+      },
+      breaks: true,
+      gfm: true
+    });
+
+    // State Architecture
+    const AppState = {
+      token: null,
+      user: null,
+      plan: null,
+      walletAddress: null,
+      walletTokenBalance: 0.0,
+      escrowBalance: 0.0000,
+      activeAgent: { name: 'Generic AI Assistant', cost: 0.001 },
+      attachedFile: null,
+      currentThreadId: null,
+      lastPrompt: null 
+    };
+
+    const DOM = {
+      chatTab: document.getElementById('tab-chat'),
+      storeTab: document.getElementById('tab-store'),
+      billingTab: document.getElementById('tab-billing'), 
+      navChat: document.getElementById('nav-chat'),
+      navStore: document.getElementById('nav-store'),
+      navBilling: document.getElementById('nav-billing'), 
+      billingLedgerBody: document.getElementById('billing-ledger-body'), 
+      rateDisplay: document.getElementById('rate-display'),
+      activeAgentSidebar: document.getElementById('active-agent-sidebar'),
+      activeRateSidebar: document.getElementById('active-rate-sidebar'),
+      messageList: document.getElementById('message-list'),
+      liveBalance: document.getElementById('live-balance'),
+      attachmentPreview: document.getElementById('attachment-preview'),
+      attachmentName: document.getElementById('attachment-name'),
+      fileUpload: document.getElementById('file-upload'),
+      threadList: document.getElementById('thread-list')
+    };
+
+    // Feature 6: AbortController State
+    let activeStreamController = null; 
+
+    // 1. JWT Authentication Modal Logic
+    let currentAuthMode = 'login';
+
+    function setAuthMode(mode) {
+      currentAuthMode = mode;
+      const isLogin = mode === 'login';
+      
+      document.getElementById('tab-btn-login').className = isLogin 
+        ? 'flex-1 pb-3 text-center text-sm font-semibold border-b-2 border-red-500 text-white transition' 
+        : 'flex-1 pb-3 text-center text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white transition';
+        
+      document.getElementById('tab-btn-register').className = !isLogin 
+        ? 'flex-1 pb-3 text-center text-sm font-semibold border-b-2 border-red-500 text-white transition' 
+        : 'flex-1 pb-3 text-center text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white transition';
+
+      document.getElementById('auth-submit-btn').innerHTML = isLogin 
+        ? `<span>Sign In to Workspace</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="group-hover:translate-x-1 transition-transform"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>` 
+        : `<span>Create Account</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="group-hover:translate-x-1 transition-transform"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`;
+      document.getElementById('auth-error-msg').classList.add('hidden');
+      document.getElementById('auth-header-title').innerText = isLogin ? 'Welcome Back' : 'Create an Account';
+    }
+
+    document.getElementById('auth-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-password').value;
+      const errorEl = document.getElementById('auth-error-msg');
+      const errorText = document.getElementById('auth-error-text');
+      const submitBtn = document.getElementById('auth-submit-btn');
+
+      errorEl.classList.add('hidden');
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `<span>Verifying...</span>`;
+
+      const endpoint = currentAuthMode === 'login' ? '/api/auth/login' : '/api/auth/register';
+
+      try {
+        const response = await fetch(`http://localhost:3000${endpoint}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await response.json();
+
+        if (!data.success) {
+          errorText.innerText = data.error;
+          errorEl.classList.remove('hidden');
+          return;
+        }
+
+        // Persist JWT Token securely in memory/localStorage
+        localStorage.setItem('agentpay_token', data.token);
+        AppState.token = data.token;
+        
+        // Sync App State
+        AppState.user = data.user;
+        AppState.walletAddress = data.user.walletAddress || null;
+        AppState.escrowBalance = data.liveBalance || 0.0000;
+
+        // Switch Views
+        document.getElementById('user-name').innerText = data.user.email.split('@')[0];
+        document.getElementById('user-avatar').innerText = data.user.email.charAt(0).toUpperCase();
+        document.getElementById('login-view').classList.add('hidden');
+        document.getElementById('dashboard-view').classList.remove('hidden');
+        updateBalanceUI();
+
+        // If wallet is already verified in DB, update UI automatically
+        if (AppState.walletAddress) {
+          document.getElementById('unconnected-state').classList.add('hidden');
+          document.getElementById('connected-state').classList.remove('hidden');
+          document.getElementById('wallet-address-display').innerText = AppState.walletAddress;
+          document.getElementById('escrow-section').classList.remove('opacity-50', 'pointer-events-none');
+        }
+
+        // Fetch thread list
+        fetchThreads();
+
+      } catch (err) {
+        errorText.innerText = 'Unable to reach authentication server.';
+        errorEl.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = currentAuthMode === 'login' 
+          ? `<span>Sign In to Workspace</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="group-hover:translate-x-1 transition-transform"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`
+          : `<span>Create Account</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="group-hover:translate-x-1 transition-transform"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`;
+      }
+    });
+
+    function handleLogout() {
+      localStorage.removeItem('agentpay_token');
+      location.reload();
+    }
+
+    // 2. Navigation Tabs
+    function switchTab(tab) {
+      const tabs = { chat: DOM.chatTab, store: DOM.storeTab, billing: DOM.billingTab };
+      const navs = { chat: DOM.navChat, store: DOM.navStore, billing: DOM.navBilling };
+
+      Object.keys(tabs).forEach(k => {
+        if (k === tab) {
+          tabs[k].classList.replace('z-0', 'z-10');
+          tabs[k].classList.replace('opacity-0', 'opacity-100');
+          tabs[k].classList.replace('pointer-events-none', 'pointer-events-auto');
+          if (navs[k]) {
+            navs[k].classList.add('bg-slate-800', 'border-slate-700', 'text-white');
+            navs[k].classList.remove('hover:bg-slate-800/50', 'text-slate-400');
+          }
+        } else {
+          tabs[k].classList.replace('z-10', 'z-0');
+          tabs[k].classList.replace('opacity-100', 'opacity-0');
+          tabs[k].classList.replace('pointer-events-auto', 'pointer-events-none');
+          if (navs[k]) {
+            navs[k].classList.remove('bg-slate-800', 'border-slate-700', 'text-white');
+            navs[k].classList.add('hover:bg-slate-800/50', 'text-slate-400');
+          }
+        }
+      });
+
+      if (tab === 'billing') fetchBillingLedger();
+    }
+
+    // 3. Store Filtering
+    function filterAgents(category) {
+      const cards = document.querySelectorAll('.agent-card');
+      const buttons = document.querySelectorAll('.filter-btn');
+      
+      buttons.forEach(btn => {
+        btn.classList.remove('bg-red-600', 'text-white');
+        btn.classList.add('bg-slate-800', 'text-slate-300');
+      });
+      event.target.classList.add('bg-red-600', 'text-white');
+      event.target.classList.remove('bg-slate-800', 'text-slate-300');
+
+      cards.forEach(card => {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // MULTI-SESSION THREAD LOGIC
+    function generateUUID() {
+      return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+        var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
+        return v.toString(16);
+      });
+    }
+
+    function createNewThread() {
+      AppState.currentThreadId = generateUUID();
+      DOM.messageList.innerHTML = '';
+      appendSystemMessage("New secure workspace initialized.");
+      switchTab('chat');
+    }
+
+    let allThreads = [];
+
+    async function fetchThreads() {
+      try {
+        const response = await fetch('http://localhost:3000/api/threads', {
+          headers: { 'Authorization': `Bearer ${AppState.token}` }
+        });
+        const data = await response.json();
+        
+        DOM.threadList.innerHTML = '';
+        if (data.success && data.threads.length > 0) {
+          allThreads = data.threads;
+          renderThreadList(allThreads);
+          
+          // Load the latest thread automatically
+          if (!AppState.currentThreadId) {
+            loadThread(data.threads[0].thread_id, data.threads[0].agent_name);
+          }
+        } else {
+          createNewThread();
+        }
+      } catch (err) {
+        console.warn("Failed to load threads.");
+      }
+    }
+
+    function renderThreadList(threads) {
+      DOM.threadList.innerHTML = '';
+      threads.forEach(thread => {
+        const div = document.createElement('button');
+        div.className = "w-full text-left px-3 py-2 rounded-lg hover:bg-slate-800/80 transition group flex items-center justify-between";
+        div.onclick = (e) => {
+          if(!e.target.closest('.delete-btn')) loadThread(thread.thread_id, thread.agent_name);
+        };
+        div.innerHTML = `
+          <div class="overflow-hidden flex-1 pr-2">
+            <p class="text-xs text-slate-300 font-medium truncate">${escapeHtml(thread.preview)}</p>
+            <p class="text-[10px] text-slate-500 truncate">${escapeHtml(thread.agent_name)}</p>
+          </div>
+          <div onclick="deleteThread('${thread.thread_id}', event)" class="delete-btn opacity-0 group-hover:opacity-100 text-slate-500 hover:text-red-400 p-1 transition flex-shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+          </div>
+        `;
+        DOM.threadList.appendChild(div);
+      });
+    }
+
+    function filterThreads() {
+      const query = document.getElementById('thread-search').value.toLowerCase();
+      const filtered = allThreads.filter(t => t.preview.toLowerCase().includes(query) || t.agent_name.toLowerCase().includes(query));
+      renderThreadList(filtered);
+    }
+
+    async function deleteThread(threadId, e) {
+      if(e) e.stopPropagation();
+      if(!confirm("Delete this thread permanently?")) return;
+      try {
+        await fetch(`http://localhost:3000/api/threads/${threadId}`, {
+          method: 'DELETE', headers: { 'Authorization': `Bearer ${AppState.token}` }
+        });
+        if(AppState.currentThreadId === threadId) AppState.currentThreadId = null;
+        fetchThreads();
+      } catch (error) {
+        alert("Failed to delete thread.");
+      }
+    }
+
+    async function loadThread(threadId, agentName) {
+      AppState.currentThreadId = threadId;
+      AppState.activeAgent.name = agentName;
+      DOM.activeAgentSidebar.innerText = agentName;
+      DOM.messageList.innerHTML = '';
+      switchTab('chat');
+
+      try {
+        const response = await fetch(`http://localhost:3000/api/threads/${threadId}`, {
+          headers: { 'Authorization': `Bearer ${AppState.token}` }
+        });
+        const data = await response.json();
+
+        if (data.success) {
+          data.history.forEach(item => {
+            if (item.role === 'user') appendUserMessage(item.text);
+            else appendAgentMessage(item.text, ''); 
+          });
+          appendSystemMessage('Thread loaded successfully.');
+        }
+      } catch (err) {
+        appendSystemMessage('⚠️ Failed to load thread history.');
+      }
+    }
+
+    // FETCH BILLING LEDGER LOGIC WITH CSV EXPORT
+    async function fetchBillingLedger() {
+      DOM.billingLedgerBody.innerHTML = `<tr><td colspan="4" class="px-6 py-8 text-center text-slate-500 animate-pulse">Loading secure ledger...</td></tr>`;
+      try {
+        const response = await fetch('http://localhost:3000/api/billing', {
+          headers: { 'Authorization': `Bearer ${AppState.token}` }
+        });
+        const data = await response.json();
+        
+        DOM.billingLedgerBody.innerHTML = '';
+        
+        if (data.success && data.ledger.length > 0) {
+          data.ledger.forEach(tx => {
+            const date = new Date(tx.created_at).toLocaleString();
+            const snippet = tx.prompt_snippet.length > 50 ? tx.prompt_snippet.substring(0, 50) + '...' : tx.prompt_snippet;
+            
+            DOM.billingLedgerBody.innerHTML += `
+              <tr class="hover:bg-slate-800/30 transition">
+                <td class="px-6 py-4 font-mono text-[11px] text-slate-400 whitespace-nowrap">${date}</td>
+                <td class="px-6 py-4 font-medium text-slate-200 text-xs whitespace-nowrap">${tx.agent_name}</td>
+                <td class="px-6 py-4 text-slate-400 italic text-xs truncate max-w-xs" title="${escapeHtml(tx.prompt_snippet)}">"${escapeHtml(snippet)}"</td>
+                <td class="px-6 py-4 font-mono text-emerald-400 text-right font-semibold text-xs whitespace-nowrap">-${parseFloat(tx.cost_deducted).toFixed(4)}</td>
+              </tr>
+            `;
+          });
+        } else {
+          DOM.billingLedgerBody.innerHTML = `<tr><td colspan="4" class="px-6 py-8 text-center text-slate-500">No micro-transactions found.</td></tr>`;
+        }
+      } catch (err) {
+        DOM.billingLedgerBody.innerHTML = `<tr><td colspan="4" class="px-6 py-8 text-center text-red-400">Failed to load ledger.</td></tr>`;
+      }
+    }
+
+    function exportBillingCSV() {
+      const rows = Array.from(document.querySelectorAll('#billing-ledger-body tr'));
+      let csv = "Timestamp,Agent,Prompt,Fee (MSTC)\n";
+      rows.forEach(r => {
+        const cols = Array.from(r.querySelectorAll('td')).map(c => `"${c.innerText.trim().replace(/"/g, '""')}"`);
+        if(cols.length > 0) csv += cols.join(",") + "\n";
+      });
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `AgentPay_Ledger_${Date.now()}.csv`;
+      a.click();
+    }
+
+    // 4. Hiring Agents
+    function hireAgent(name, cost, welcomeMsg) {
+      if (!AppState.plan) {
+        alert("Please select your billing model in the Workspace first.");
+        switchTab('chat');
+        return;
+      }
+      if (!AppState.walletAddress) {
+        alert("Please connect and verify your Web3 wallet first.");
+        return;
+      }
+
+      AppState.activeAgent = { name, cost };
+      DOM.activeAgentSidebar.innerText = name;
+      DOM.activeRateSidebar.innerText = `${cost}$MSTC / req`;
+      DOM.rateDisplay.innerText = `Rate: ${cost} $MSTC / req (${name})`;
+      
+      createNewThread();
+      appendAgentMessage(welcomeMsg, "");
+    }
+
+    // 5. Billing Model Selection
+    function selectPlan(planId) {
+      AppState.plan = planId;
+      document.getElementById('subscription-selector').classList.add('hidden');
+      document.getElementById('user-plan-status').innerText = planId === 'payg' ? 'Pay-As-You-Go' : 'Pro Tier';
+      
+      const badge = document.getElementById('active-plan-badge');
+      badge.innerText = planId === 'payg' ? 'Pay-As-You-Go' : 'Pro Tier';
+      badge.className = planId === 'payg' ? 'text-[10px] bg-red-950 text-red-400 px-2 py-0.5 rounded border border-red-900' : 'text-[10px] bg-emerald-950 text-emerald-400 px-2 py-0.5 rounded border border-emerald-900';
+
+      const btnConnect = document.getElementById('btn-connect');
+      btnConnect.disabled = false;
+      btnConnect.classList.remove('bg-slate-800', 'text-slate-500', 'cursor-not-allowed');
+      btnConnect.classList.add('bg-red-600', 'hover:bg-red-500', 'text-white');
+
+      // Ensure the chat container is fully scrollable and interactive
+      const chatContainer = document.getElementById('chat-container');
+      chatContainer.classList.remove('opacity-50', 'pointer-events-none');
+
+      if(!AppState.walletAddress) {
+        document.getElementById('prompt-input').placeholder = "Connect Wallet to activate...";
+      } else {
+        document.getElementById('prompt-input').placeholder = `Prompt the ${AppState.activeAgent.name}...`;
+        document.getElementById('prompt-input').disabled = false;
+        document.getElementById('btn-send').disabled = false;
+      }
+    }
+
+    async function refreshWalletBalance(providerObj, account) {
+      try {
+        const balHex = await providerObj.request({ method: 'eth_getBalance', params: [account, 'latest'] });
+        AppState.walletTokenBalance = parseFloat(ethers.formatEther(balHex));
+        document.getElementById('wallet-balance-label').innerText = `Wallet: ${AppState.walletTokenBalance.toFixed(2)} MSTC`;
+      } catch (err) {
+        console.warn("Could not fetch wallet balance.");
+      }
+    }
+
+    // 6. Cryptographic SIWE Wallet Connection
+    document.getElementById('btn-connect').addEventListener('click', async () => {
+      const btnText = document.getElementById('btn-connect-text');
+      try {
+        const providerObj = window.bridgekey || window.ethereum;
+        if (!providerObj) {
+          alert("Please install a Web3 wallet (e.g. MetaMask) to continue.");
+          return;
+        }
+
+        btnText.innerText = "Requesting Access...";
+        const accounts = await providerObj.request({ method: 'eth_requestAccounts' });
+        const account = accounts[0];
+
+        // Step 1: Request Nonce from Backend
+        btnText.innerText = "Awaiting Signature...";
+        const nonceRes = await fetch('http://localhost:3000/api/auth/nonce', {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${AppState.token}` }
+        });
+        const nonceData = await nonceRes.json();
+        
+        if (!nonceData.success) throw new Error("Could not fetch verification nonce.");
+
+        // Step 2: Sign Cryptographic Message
+        const signature = await providerObj.request({
+          method: 'personal_sign',
+          params: [nonceData.message, account]
+        });
+
+        // Step 3: Verify Signature with Backend
+        btnText.innerText = "Verifying...";
+        const verifyRes = await fetch('http://localhost:3000/api/auth/verify-wallet', {
+          method: 'POST',
+          headers: { 
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${AppState.token}` 
+          },
+          body: JSON.stringify({ 
+            walletAddress: account, 
+            signature: signature, 
+            message: nonceData.message 
+          })
+        });
+        
+        const verifyData = await verifyRes.json();
+
+        if (verifyData.success) {
+          AppState.walletAddress = verifyData.walletAddress;
+          
+          document.getElementById('unconnected-state').classList.add('hidden');
+          document.getElementById('connected-state').classList.remove('hidden');
+          document.getElementById('wallet-address-display').innerText = AppState.walletAddress;
+          document.getElementById('escrow-section').classList.remove('opacity-50', 'pointer-events-none');
+          
+          document.getElementById('prompt-input').disabled = false;
+          document.getElementById('btn-send').disabled = false;
+          document.getElementById('prompt-input').placeholder = `Prompt the ${AppState.activeAgent.name}...`;
+          
+          appendSystemMessage("Cryptographic wallet ownership verified.");
+          await refreshWalletBalance(providerObj, account);
+        } else {
+          alert(`Verification Failed: ${verifyData.error}`);
+          btnText.innerText = "Connect Wallet";
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Wallet connection rejected or failed.");
+        btnText.innerText = "Connect Wallet";
+      }
+    });
+
+    // ==========================================
+    // 9. WEB3 FRONTEND TRANSACTIONS (DEPOSIT/WITHDRAW)
+    // ==========================================
+    
+    function setDepositAmount(val) {
+      const input = document.getElementById('deposit-amount-input');
+      const current = parseFloat(input.value) || 0;
+      input.value = (current + val).toFixed(1);
+    }
+
+    function setMaxDeposit() {
+      const safeMax = Math.max(0, AppState.walletTokenBalance - 0.05);
+      document.getElementById('deposit-amount-input').value = safeMax.toFixed(2);
+    }
+
+    document.getElementById('btn-deposit').addEventListener('click', async () => {
+      const btn = document.getElementById('btn-deposit');
+      const inputStr = document.getElementById('deposit-amount-input').value;
+      const depositVal = parseFloat(inputStr);
+
+      if (isNaN(depositVal) || depositVal <= 0) return alert("Enter a valid deposit amount.");
+
+      const providerObj = window.bridgekey || window.ethereum;
+      if (!providerObj) return alert("Web3 wallet not found.");
+
+      try {
+        btn.innerHTML = `<span class="animate-pulse">Validating...</span>`;
+        btn.disabled = true;
+
+        const provider = new ethers.BrowserProvider(providerObj);
+        const signer = await provider.getSigner();
+        const escrowContract = new ethers.Contract(ESCROW_CONTRACT_ADDRESS, ESCROW_ABI, signer);
+        const depositWei = ethers.parseEther(depositVal.toString());
+
+        // Pre-Flight Gas Validation
+        const estimatedGas = await escrowContract.deposit.estimateGas({ value: depositWei });
+        const feeData = await provider.getFeeData();
+        const totalCostWei = depositWei + (estimatedGas * feeData.gasPrice);
+        const walletWei = ethers.parseEther(AppState.walletTokenBalance.toString());
+
+        if (totalCostWei > walletWei) {
+          btn.innerHTML = `
+            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span>Deposit</span>
+          `;
+          btn.disabled = false;
+          return alert("Insufficient balance in MetaMask to cover this deposit + gas fees.");
+        }
+
+        // Execute genuine on-chain transaction
+        btn.innerHTML = `<span class="animate-pulse">Awaiting Signature...</span>`;
+        const tx = await escrowContract.deposit({ value: depositWei });
+        
+        btn.innerHTML = `<span class="animate-pulse">Mining on Testnet...</span>`;
+        await tx.wait();
+
+        // Fetch verified new balance directly from contract
+        const newBalanceWei = await escrowContract.getUserBalance(AppState.walletAddress);
+        AppState.escrowBalance = parseFloat(ethers.formatEther(newBalanceWei));
+        updateBalanceUI();
+        await refreshWalletBalance(providerObj, AppState.walletAddress);
+        document.getElementById('deposit-amount-input').value = '';
+
+        // Reset Button UI
+        btn.innerHTML = `
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span>Deposit</span>
+        `;
+        btn.disabled = false;
+
+        // Display Real Transaction Link
+        const txLog = document.getElementById('tx-log');
+        const txLink = document.getElementById('tx-link');
+        txLink.innerText = tx.hash.substring(0, 12) + "... ↗";
+        txLink.href = `https://mstscan.com/tx/${tx.hash}`;
+        txLog.classList.remove('hidden');
+
+        appendSystemMessage(`Deposit verified on-chain. ${depositVal.toFixed(4)}$MSTC locked in Escrow Vault.`);
+      } catch (err) {
+        console.error(err);
+        appendSystemMessage("⚠️ Transaction failed or was rejected by the user.");
+        btn.innerHTML = `
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span>Deposit</span>
+        `;
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('btn-withdraw').addEventListener('click', async () => {
+      if (AppState.escrowBalance <= 0) {
+        alert("Escrow balance is 0. Nothing to withdraw.");
+        return;
+      }
+      
+      const btn = document.getElementById('btn-withdraw');
+      const originalText = btn.innerHTML;
+      const providerObj = window.bridgekey || window.ethereum;
+      
+      if (!providerObj) return alert("Web3 wallet not found.");
+
+      try {
+        btn.innerHTML = `<span class="animate-pulse text-slate-400">Confirming...</span>`;
+        btn.disabled = true;
+
+        const provider = new ethers.BrowserProvider(providerObj);
+        const signer = await provider.getSigner();
+        const escrowContract = new ethers.Contract(ESCROW_CONTRACT_ADDRESS, ESCROW_ABI, signer);
+
+        // Execute withdrawal
+        const amountWei = ethers.parseEther(AppState.escrowBalance.toString());
+        const tx = await escrowContract.withdraw(amountWei);
+        
+        btn.innerHTML = `<span class="animate-pulse text-slate-400">Mining Tx...</span>`;
+        await tx.wait();
+
+        const withdrawn = AppState.escrowBalance;
+        AppState.escrowBalance = 0;
+        updateBalanceUI();
+        await refreshWalletBalance(providerObj, AppState.walletAddress);
+        
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+
+        appendSystemMessage(`Escape Hatch triggered. ${withdrawn.toFixed(4)}$MSTC withdrawn safely.`);
+      } catch (err) {
+        console.error(err);
+        appendSystemMessage("⚠️ Withdrawal failed or was rejected.");
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+      }
+    });
+
+    // 7. File Attachment Handling
+    DOM.fileUpload.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      if (!AppState.token) {
+        alert("Please log in to upload files.");
+        return;
+      }
+
+      DOM.attachmentName.innerText = "Parsing document securely...";
+      DOM.attachmentPreview.classList.remove('hidden');
+
+      const formData = new FormData();
+      formData.append('file', file);
+
+      try {
+        const response = await fetch('http://localhost:3000/api/upload', {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${AppState.token}` },
+          body: formData
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          AppState.attachedFile = { name: data.filename, content: data.text };
+          DOM.attachmentName.innerText = data.filename;
+        } else {
+          alert(data.error);
+          clearAttachment();
+        }
+      } catch (err) {
+        alert("Failed to upload document.");
+        clearAttachment();
+      }
+      
+      DOM.fileUpload.value = '';
+    });
+
+    function clearAttachment() {
+      AppState.attachedFile = null;
+      DOM.fileUpload.value = '';
+      DOM.attachmentPreview.classList.add('hidden');
+    }
+
+    // 8. Chat Execution & Streaming Implementation
+    function stopGeneration() {
+      if (activeStreamController) {
+        activeStreamController.abort();
+        activeStreamController = null;
+        document.getElementById('stop-btn-container').classList.add('hidden');
+      }
+    }
+
+    function regenerateLastPrompt() {
+      if (!AppState.lastPrompt) return;
+      document.getElementById('prompt-input').value = AppState.lastPrompt;
+      handleSend();
+    }
+
+    function exportToMarkdown(btn) {
+      const container = btn.closest('.flex-1').querySelector('.prose-ai');
+      const rawText = decodeURIComponent(container.getAttribute('data-raw') || '');
+      const blob = new Blob([rawText], { type: 'text/markdown' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `AgentPay_Export_${Date.now()}.md`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    const promptInput = document.getElementById('prompt-input');
+    const btnSend = document.getElementById('btn-send');
+
+    promptInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(); }
+    });
+    btnSend.addEventListener('click', handleSend);
+
+    // Creates a streaming agent bubble and returns handlers to stream tokens into it
+    function createStreamingAgentBubble() {
+      const div = document.createElement('div');
+      div.className = "flex items-start space-x-3 w-full fade-in";
+
+      div.innerHTML = `
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-red-700 to-rose-500 flex items-center justify-center flex-shrink-0 mt-1 shadow-md shadow-red-950/40 text-white">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+        </div>
+        <div class="flex-1 overflow-hidden bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 shadow-lg">
+          <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-800/70">
+            <span class="text-xs font-semibold text-white tracking-wide flex items-center gap-1.5">
+              ${AppState.activeAgent.name}
+              <span class="stream-cursor inline-block w-1.5 h-3 bg-red-500 animate-pulse ml-1"></span>
+            </span>
+            <div class="action-slot flex items-center gap-2"></div>
+          </div>
+          <div class="prose-ai"></div>
+        </div>
+      `;
+
+      DOM.messageList.appendChild(div);
+      scrollToBottom();
+
+      const proseContainer = div.querySelector('.prose-ai');
+      const cursor = div.querySelector('.stream-cursor');
+      const actionSlot = div.querySelector('.action-slot');
+
+      return {
+        update(rawText) {
+          proseContainer.innerHTML = marked.parse(rawText);
+          scrollToBottom();
+        },
+        finalize(rawText, costBadge) {
+          if (cursor) cursor.remove();
+          proseContainer.innerHTML = marked.parse(rawText);
+          
+          proseContainer.setAttribute('data-raw', encodeURIComponent(rawText));
+
+          // Render Cost Badge and Copy Button
+          actionSlot.innerHTML = `
+            ${costBadge}
+            <button onclick="regenerateLastPrompt()" class="text-slate-400 hover:text-white p-1 rounded transition text-xs flex items-center gap-1" title="Regenerate Response">
+              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              <span>Retry</span>
+            </button>
+            <button onclick="exportToMarkdown(this)" class="text-slate-400 hover:text-white p-1 rounded transition text-xs flex items-center gap-1" title="Export to Markdown">
+              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Export</span>
+            </button>
+            <button onclick="copyToClipboard(this)" class="text-slate-400 hover:text-white p-1 rounded transition text-xs flex items-center gap-1">
+              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              <span>Copy</span>
+            </button>
+          `;
+
+          // Attach syntax-highlighting & copy buttons to code blocks
+          div.querySelectorAll('pre').forEach(pre => {
+            const copyBtn = document.createElement('button');
+            copyBtn.className = "absolute top-2 right-2 px-2 py-1 bg-slate-800/80 hover:bg-slate-700 text-slate-300 rounded text-[11px] font-mono border border-slate-700 transition";
+            copyBtn.innerText = "Copy Code";
+            copyBtn.onclick = () => {
+              const code = pre.querySelector('code').innerText;
+              navigator.clipboard.writeText(code);
+              copyBtn.innerText = "Copied!";
+              setTimeout(() => copyBtn.innerText = "Copy Code", 1500);
+            };
+            pre.appendChild(copyBtn);
+          });
+
+          scrollToBottom();
+        },
+        remove() {
+          div.remove();
+        }
+      };
+    }
+
+    async function handleSend() {
+      let text = promptInput.value.trim();
+      if (!text && !AppState.attachedFile) return;
+
+      AppState.lastPrompt = text;
+      const selectedModel = document.getElementById('model-select') ? document.getElementById('model-select').value : 'auto';
+
+      if (AppState.attachedFile) {
+        text = `${text}\n\n[Attached File Data:${AppState.attachedFile.name}]\n\`\`\`\n${AppState.attachedFile.content}\n\`\`\``;
+        clearAttachment();
+      }
+
+      if (AppState.plan === 'payg' && AppState.escrowBalance < AppState.activeAgent.cost) {
+        appendSystemMessage("⚠️ Insufficient Escrow balance. Deposit testnet $MSTC to continue.");
+        return;
+      }
+
+      if (!AppState.currentThreadId) AppState.currentThreadId = generateUUID();
+
+      appendUserMessage(text);
+      promptInput.value = '';
+      btnSend.disabled = true;
+
+      const bubble = createStreamingAgentBubble();
+      let accumulatedResponse = "";
+
+      activeStreamController = new AbortController();
+      document.getElementById('stop-btn-container').classList.remove('hidden');
+
+      try {
+        const response = await fetch('http://localhost:3000/api/agent/execute', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${AppState.token}`
+          },
+          signal: activeStreamController.signal,
+          body: JSON.stringify({
+            agentName: AppState.activeAgent.name,
+            prompt: text,
+            plan: AppState.plan,
+            cost: AppState.activeAgent.cost,
+            threadId: AppState.currentThreadId,
+            aiModel: selectedModel
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP Error: ${response.status}`);
+        }
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder("utf-8");
+        let buffer = "";
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split("\n\n");
+          buffer = lines.pop(); // Keep incomplete chunk in buffer
+
+          for (const line of lines) {
+            if (!line.startsWith("data: ")) continue;
+            const payload = JSON.parse(line.replace("data: ", ""));
+
+            if (payload.error) {
+              bubble.remove();
+              appendSystemMessage(`⚠️ Error: ${payload.error}`);
+              return;
+            }
+
+            if (payload.token) {
+              accumulatedResponse += payload.token;
+              bubble.update(accumulatedResponse);
+            }
+
+            if (payload.done) {
+              if (AppState.plan === 'payg') {
+                AppState.escrowBalance = parseFloat((AppState.escrowBalance - payload.deducted).toFixed(4));
+                updateBalanceUI();
+              }
+
+              const costBadge = AppState.plan === 'payg'
+                ? `<span class="inline-flex items-center text-[10px] text-emerald-400 bg-emerald-950 px-2 py-0.5 rounded font-mono border border-emerald-900">-${payload.deducted} $MSTC</span>`
+                : '';
+
+              bubble.finalize(accumulatedResponse, costBadge);
+              
+              fetchThreads(); // Refresh thread list on left sidebar
+            }
+          }
+        }
+      } catch (error) {
+        if (error.name === 'AbortError') {
+          bubble.finalize(accumulatedResponse + "\n\n*[Generation stopped by user]*", "");
+          appendSystemMessage("⚠️ Generation stopped by user.");
+        } else {
+          bubble.remove();
+          appendSystemMessage("⚠️ Connection lost or server unreachable.");
+        }
+      } finally {
+        btnSend.disabled = false;
+        promptInput.focus();
+        document.getElementById('stop-btn-container').classList.add('hidden');
+        activeStreamController = null;
+      }
+    }
+
+    // UI Helpers
+    function appendUserMessage(text) {
+      const div = document.createElement('div');
+      div.className = "flex items-start justify-end w-full fade-in";
+      div.innerHTML = `
+        <div class="bg-slate-800 border border-slate-700/80 text-slate-100 px-4 py-3 rounded-2xl rounded-tr-sm max-w-2xl text-sm shadow-md whitespace-pre-wrap font-sans">
+          ${escapeHtml(text)}
+        </div>
+      `;
+      DOM.messageList.appendChild(div);
+      scrollToBottom();
+    }
+
+    function appendAgentMessage(markdownText, costBadge) {
+      const bubble = createStreamingAgentBubble();
+      bubble.finalize(markdownText, costBadge);
+    }
+
+    function appendSystemMessage(text) {
+      DOM.messageList.innerHTML += `
+        <div class="flex justify-center fade-in w-full my-1">
+          <div class="bg-slate-900/90 border border-slate-800 text-slate-400 px-3 py-1 rounded-full text-xs font-mono shadow-sm">
+            ${text}
+          </div>
+        </div>`;
+      scrollToBottom();
+    }
+
+    function scrollToBottom() { 
+      const chat = document.getElementById('chat-container');
+      chat.scrollTop = chat.scrollHeight; 
+    }
+    
+    function updateBalanceUI() { 
+      DOM.liveBalance.innerText = `${AppState.escrowBalance.toFixed(4)} $MSTC`; 
+      
+      const lowBalBanner = document.getElementById('low-balance-warning');
+      if (lowBalBanner) {
+        if (AppState.escrowBalance > 0 && AppState.escrowBalance < 0.01) {
+          lowBalBanner.classList.remove('hidden');
+        } else {
+          lowBalBanner.classList.add('hidden');
+        }
+      }
+    }
+
+    function escapeHtml(string) {
+      const entityMap = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+      return String(string).replace(/[&<>"']/g, s => entityMap[s]);
+    }
+
+    function copyToClipboard(btn) {
+      const messageBody = btn.closest('.flex-1').querySelector('.prose-ai').innerText;
+      navigator.clipboard.writeText(messageBody);
+      const span = btn.querySelector('span');
+      span.innerText = "Copied!";
+      setTimeout(() => span.innerText = "Copy", 1500);
+    }
+  </script>
+</body>
+</html>
